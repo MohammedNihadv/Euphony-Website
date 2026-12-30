@@ -914,8 +914,10 @@ input, select, textarea {
   width: 100%;
   height: 100%;
   border-radius: 22px;
+  padding-top: 22px;
   overflow: hidden;
-  background-color: #000000;
+  background-color: #FAF7F2;
+  box-sizing: border-box;
 }
 
 .phone-screen-img {
@@ -2234,6 +2236,10 @@ input, select, textarea {
     border-radius: 18px;
   }
 
+  .phone-screen-viewport {
+    padding-top: 19px;
+  }
+
   .phone-tab-btn {
     padding: 0.28rem 0.5rem;
     font-size: 0.64rem;
@@ -2356,8 +2362,8 @@ input, select, textarea {
   }
 
   .phone-device {
-    width: clamp(225px, 28vh, 255px);
-    height: clamp(450px, 56vh, 510px);
+    width: clamp(232px, 29vh, 262px);
+    height: clamp(486px, 61vh, 548px);
     border-radius: 42px;
     padding: 8px;
   }
@@ -2365,6 +2371,10 @@ input, select, textarea {
   .phone-screen-viewport,
   .phone-specular-glare {
     border-radius: 36px;
+  }
+
+  .phone-screen-viewport {
+    padding-top: 34px;
   }
 
   .phone-dynamic-island {
@@ -2525,7 +2535,7 @@ input, select, textarea {
 
   .phone-device {
     width: clamp(240px, 32vh, 268px);
-    height: clamp(480px, 64vh, 535px);
+    height: clamp(505px, 67vh, 562px);
   }
 
   .phone-tabs-bar {
@@ -2617,7 +2627,7 @@ input, select, textarea {
 
   .phone-device {
     width: clamp(255px, 34vh, 275px);
-    height: clamp(510px, 68vh, 550px);
+    height: clamp(536px, 70vh, 578px);
   }
 
   .purity-container,
