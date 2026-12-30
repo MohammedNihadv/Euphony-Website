@@ -252,33 +252,33 @@ function initPhoneMockupTabs() {
 function initMiniPlayer() {
   const tracks = [
     {
-      title: 'Asalayavale (From "Khalifa")',
-      artist: 'Jakes Bejoy, Sid Sriram, M. Maqbool',
-      duration: '5:01',
-      durationSeconds: 301,
+      title: 'Midnight Echoes (Instrumental)',
+      artist: 'Euphony Studio · Royalty-Free',
+      duration: '3:42',
+      durationSeconds: 222,
       frequency: 220,
       chord: [220, 277.18, 329.63] // A Major chord
     },
     {
-      title: 'Acoustic & Unplugged',
-      artist: 'Studio Live Sessions',
-      duration: '4:12',
-      durationSeconds: 252,
+      title: 'Velvet Horizon (Lo-Fi Chill)',
+      artist: 'Open Audio Collective · CC0',
+      duration: '4:15',
+      durationSeconds: 255,
       frequency: 261.63,
       chord: [261.63, 329.63, 392.00] // C Major chord
     },
     {
-      title: 'Mollywood Hitlist 2024',
-      artist: 'Curated for IN - India',
-      duration: '3:30',
-      durationSeconds: 210,
+      title: 'Amber Sunrise (Acoustic Session)',
+      artist: 'Indie Commons · Public Domain',
+      duration: '3:28',
+      durationSeconds: 208,
       frequency: 196.00,
       chord: [196.00, 246.94, 293.66] // G Major chord
     },
     {
       title: 'Neon Skyline (Offline Edition)',
       artist:
-        'Euphony Sound • ' +
+        'Euphony Sound · ' +
         (window.currentReleaseTag ||
           localStorage.getItem('euphony-latest-tag') ||
           'v1.0.4'),
@@ -518,7 +518,8 @@ function initMiniPlayer() {
   function play() {
     isPlaying = true;
     if (playIconEl) {
-      playIconEl.textContent = '⏸';
+      playIconEl.innerHTML = '<i data-lucide="pause" fill="currentColor"></i>';
+      if (window.lucide) window.lucide.createIcons();
     }
     startWebAudio();
     startVisualizer();
@@ -542,7 +543,8 @@ function initMiniPlayer() {
   function pause() {
     isPlaying = false;
     if (playIconEl) {
-      playIconEl.textContent = '▶';
+      playIconEl.innerHTML = '<i data-lucide="play" fill="currentColor"></i>';
+      if (window.lucide) window.lucide.createIcons();
     }
     stopWebAudio();
     if (timerInterval) clearInterval(timerInterval);
@@ -631,19 +633,20 @@ function initMiniPlayer() {
 
         const x = startX + i * (barWidth + gap);
         const y = Math.max(2, canvas.height - height - 6);
+        const radius = Math.min(barWidth / 2, height / 2);
 
-        // Draw hard-shadow background rectangle
-        ctx.fillStyle = inkColor;
-        ctx.fillRect(x + 2, y + 2, barWidth, height);
+        const grad = ctx.createLinearGradient(0, y, 0, y + height);
+        grad.addColorStop(0, '#8B5CF6');
+        grad.addColorStop(1, accentColor);
 
-        // Draw foreground bar
-        ctx.fillStyle = accentColor;
-        ctx.fillRect(x, y, barWidth, height);
-
-        // Draw crisp border
-        ctx.strokeStyle = inkColor;
-        ctx.lineWidth = 1.5;
-        ctx.strokeRect(x, y, barWidth, height);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, barWidth, height, radius);
+        } else {
+          ctx.rect(x, y, barWidth, height);
+        }
+        ctx.fill();
       }
 
       animationId = requestAnimationFrame(draw);

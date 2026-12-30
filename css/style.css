@@ -545,10 +545,12 @@ input, select, textarea {
 .hero {
   position: relative;
   width: 100%;
+  min-height: calc(100svh - 60px);
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  padding: 1.75rem 0 2.75rem;
+  padding: 0.65rem 0 1.05rem;
   overflow: visible;
 }
 
@@ -583,41 +585,42 @@ input, select, textarea {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: 0.85rem;
   z-index: 1;
 }
 
 .hero-content {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   width: 100%;
-  gap: 1.2rem;
+  gap: 0.58rem;
 }
 
 /* Liquid Glass Capsule Badge (EuphonyPageCapsule style) */
 .hero-capsule-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  align-self: flex-start;
-  padding: 0.42rem 0.95rem;
-  min-height: 36px;
+  gap: 0.42rem;
+  align-self: center;
+  padding: 0.28rem 0.72rem;
+  min-height: 28px;
   border-radius: var(--eu-radius-pill);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(0.7rem, 2.2vw, 0.76rem);
+  font-size: clamp(0.6rem, 2vw, 0.7rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   background: var(--eu-glass-gradient);
   backdrop-filter: var(--eu-glass-blur);
   border: 1.2px solid var(--eu-glass-border);
   box-shadow: var(--eu-glass-shadow);
   color: var(--eu-text);
-  line-height: 1.3;
+  line-height: 1.2;
 }
 
 .hero-capsule-badge .badge-dot {
@@ -636,10 +639,10 @@ input, select, textarea {
 }
 
 .hero-title {
-  font-size: clamp(2.1rem, 7.5vw, 2.75rem);
+  font-size: clamp(1.62rem, 6.2vw, 2.2rem);
   font-weight: 900;
   letter-spacing: -0.04em;
-  line-height: 1.12;
+  line-height: 1.08;
 }
 
 /* App Hero Gradient Accent Highlight (Matched to Home Hero Banner) */
@@ -648,25 +651,26 @@ input, select, textarea {
   background: var(--eu-accent-gradient);
   color: #FFFFFF;
   padding: 0.06em 0.48em;
-  border-radius: 16px;
+  border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.28);
   box-shadow: 0 10px 26px -6px rgba(106, 75, 232, 0.48);
-  margin-top: 0.22rem;
+  margin-top: 0.16rem;
 }
 
 .hero-subtitle {
-  font-size: clamp(0.95rem, 3.5vw, 1.06rem);
+  font-size: clamp(0.8rem, 3vw, 0.92rem);
   color: var(--eu-text-muted);
   font-weight: 500;
-  line-height: 1.55;
-  max-width: 100%;
+  line-height: 1.38;
+  max-width: 38ch;
 }
 
 .hero-cta-group {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  justify-content: center;
   width: 100%;
-  gap: 0.75rem;
+  gap: 0.55rem;
 }
 
 /* Primary App Pill Button (Glowing Gradient) */
@@ -674,18 +678,19 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
   background: var(--eu-accent-gradient);
   color: var(--eu-on-accent);
-  width: 100%;
-  min-height: 48px;
-  padding: 0.78rem 1.6rem;
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
   border-radius: var(--eu-radius-pill);
   border: 1.2px solid rgba(255, 255, 255, 0.30);
   box-shadow: 0 8px 24px -4px rgba(106, 75, 232, 0.48);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.86rem;
+  white-space: nowrap;
   transition: var(--eu-transition);
 }
 
@@ -699,19 +704,20 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.45rem;
   background: var(--eu-glass-gradient);
   backdrop-filter: var(--eu-glass-blur);
   color: var(--eu-text);
-  width: 100%;
-  min-height: 48px;
-  padding: 0.78rem 1.6rem;
+  flex: 1 1 0;
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
   border-radius: var(--eu-radius-pill);
   border: 1px solid var(--eu-glass-border);
   box-shadow: var(--eu-glass-shadow);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.86rem;
+  white-space: nowrap;
   transition: var(--eu-transition);
 }
 
@@ -723,13 +729,15 @@ input, select, textarea {
 
 .os-indicator-badge {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-  font-size: 0.8rem;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--eu-text-muted);
-  line-height: 1.35;
+  line-height: 1.3;
   width: 100%;
 }
 
@@ -739,30 +747,31 @@ input, select, textarea {
 
 .hero-feature-pills {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.35rem;
   width: 100%;
-  margin-top: 0.15rem;
+  margin-top: 0;
 }
 
 .hero-pill-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.42rem 0.85rem;
-  min-height: 38px;
+  gap: 0.28rem;
+  padding: 0.28rem 0.52rem;
+  min-height: 30px;
   border-radius: var(--eu-radius-pill);
   background: var(--eu-glass-bg);
   backdrop-filter: var(--eu-glass-blur);
   border: var(--eu-border);
   box-shadow: var(--eu-shadow-sm);
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 0.76rem;
+  font-size: 0.65rem;
   font-weight: 700;
   color: var(--eu-text);
   white-space: nowrap;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   justify-content: center;
   transition: var(--eu-transition);
 }
@@ -776,8 +785,8 @@ input, select, textarea {
 .hero-pill-item i,
 .hero-pill-item svg {
   color: var(--eu-accent);
-  width: 14px;
-  height: 14px;
+  width: 12px;
+  height: 12px;
 }
 
 /* ==========================================================================
@@ -796,27 +805,27 @@ input, select, textarea {
 
 .phone-backlight {
   position: absolute;
-  top: 14%;
+  top: 10%;
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(240px, 70vw, 310px);
-  height: clamp(340px, 100vw, 430px);
+  width: clamp(180px, 50vw, 280px);
+  height: clamp(220px, 60vw, 380px);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(106, 75, 232, 0.48) 0%, rgba(139, 92, 246, 0.16) 50%, transparent 75%);
-  filter: blur(48px);
+  filter: blur(42px);
   pointer-events: none;
   z-index: 0;
 }
 
 .phone-device {
   position: relative;
-  width: clamp(230px, 70vw, 260px);
-  height: clamp(460px, 140vw, 520px);
-  border-radius: 42px;
+  width: clamp(128px, 18svh, 174px);
+  height: clamp(256px, 36svh, 348px);
+  border-radius: 26px;
   background: linear-gradient(145deg, #2C2C3A, #14141E 55%, #252534);
   border: 1.5px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.48), 0 0 32px -8px rgba(106, 75, 232, 0.35);
-  padding: 8px;
+  box-shadow: 0 22px 46px -12px rgba(0, 0, 0, 0.48), 0 0 26px -6px rgba(106, 75, 232, 0.35);
+  padding: 5px;
   z-index: 5;
   transition: transform 0.35s var(--eu-ease-spring), box-shadow 0.35s var(--eu-ease-spring);
 }
@@ -828,26 +837,26 @@ input, select, textarea {
 
 .phone-dynamic-island {
   position: absolute;
-  top: 15px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 78px;
-  height: 20px;
+  width: 50px;
+  height: 13px;
   background-color: #000000;
   border-radius: 20px;
   z-index: 25;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 7px;
+  padding-right: 4px;
 }
 
 .island-camera {
-  width: 8px;
-  height: 8px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: #111827;
-  border: 1.5px solid #1F2937;
+  border: 1px solid #1F2937;
 }
 
 /* Exact EuphonyShell Floating Glass Pill Bar */
@@ -855,15 +864,15 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.38rem 0.48rem;
+  gap: 0.25rem;
+  padding: 0.26rem 0.34rem;
   background: var(--eu-glass-gradient);
   backdrop-filter: blur(20px) saturate(185%);
   border: 1.2px solid var(--eu-glass-border);
   border-radius: 28px;
   box-shadow: var(--eu-glass-shadow);
-  margin-top: 1rem;
-  margin-bottom: 0.5rem;
+  margin-top: 0.55rem;
+  margin-bottom: 0;
   z-index: 10;
   width: max-content;
   max-width: 100%;
@@ -874,12 +883,12 @@ input, select, textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  padding: 0.45rem 0.85rem;
-  min-height: 44px;
+  gap: 0.28rem;
+  padding: 0.32rem 0.65rem;
+  min-height: 34px;
   border-radius: 20px;
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(0.72rem, 2.3vw, 0.78rem);
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--eu-text);
   border: 1px solid transparent;
@@ -904,7 +913,7 @@ input, select, textarea {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 36px;
+  border-radius: 22px;
   overflow: hidden;
   background-color: #000000;
 }
@@ -930,7 +939,7 @@ input, select, textarea {
 .phone-specular-glare {
   position: absolute;
   inset: 0;
-  border-radius: 36px;
+  border-radius: 22px;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 35%, transparent 60%);
   pointer-events: none;
   z-index: 20;
@@ -2200,29 +2209,35 @@ input, select, textarea {
 
 @media (max-width: 380px) {
   .hero-capsule-badge {
-    font-size: 0.65rem;
-    padding: 0.25rem 0.65rem;
+    font-size: 0.58rem;
+    padding: 0.24rem 0.58rem;
   }
 
   .hero-title {
-    font-size: 1.85rem;
+    font-size: 1.52rem;
   }
 
   .hero-pill-item {
-    font-size: 0.68rem;
-    padding: 0.25rem 0.5rem;
-    min-height: 40px;
+    font-size: 0.6rem;
+    padding: 0.24rem 0.42rem;
+    min-height: 28px;
   }
 
   .phone-device {
-    width: 230px;
-    height: 460px;
+    width: clamp(118px, 16.5svh, 148px);
+    height: clamp(236px, 33svh, 296px);
+    border-radius: 22px;
+  }
+
+  .phone-screen-viewport,
+  .phone-specular-glare {
+    border-radius: 18px;
   }
 
   .phone-tab-btn {
-    padding: 0.35rem 0.5rem;
-    font-size: 0.68rem;
-    min-height: 44px;
+    padding: 0.28rem 0.5rem;
+    font-size: 0.64rem;
+    min-height: 32px;
   }
 
   .player-demo-grid {
@@ -2259,29 +2274,37 @@ input, select, textarea {
   }
 
   .hero {
+    min-height: auto;
     padding: 1.75rem 0 2.25rem;
   }
 
   .hero-container {
     max-width: 720px;
+    padding: 0 1.25rem;
     gap: 1.75rem;
   }
 
   .hero-content {
     align-items: center;
     text-align: center;
+    gap: 1.2rem;
   }
 
   .hero-capsule-badge {
     align-self: center;
+    padding: 0.42rem 0.95rem;
+    min-height: 36px;
+    font-size: 0.76rem;
   }
 
   .hero-title {
     font-size: clamp(2.25rem, 4.4vw, 2.85rem);
+    line-height: 1.12;
   }
 
   .hero-subtitle {
     font-size: 1.02rem;
+    line-height: 1.55;
     max-width: 85%;
   }
 
@@ -2294,18 +2317,34 @@ input, select, textarea {
 
   .btn-primary,
   .btn-secondary {
+    flex: 0 0 auto;
     width: auto;
     min-width: 190px;
+    min-height: 48px;
     padding: 0.85rem 1.75rem;
+    font-size: 0.98rem;
+    gap: 0.65rem;
   }
 
   .hero-feature-pills {
+    flex-wrap: wrap;
     justify-content: center;
     max-width: 540px;
+    gap: 0.5rem;
   }
 
   .hero-pill-item {
     flex: 0 0 auto;
+    padding: 0.42rem 0.85rem;
+    min-height: 38px;
+    font-size: 0.76rem;
+    gap: 0.4rem;
+  }
+
+  .hero-pill-item i,
+  .hero-pill-item svg {
+    width: 14px;
+    height: 14px;
   }
 
   .os-indicator-badge {
@@ -2313,11 +2352,47 @@ input, select, textarea {
     justify-content: center;
     align-items: center;
     gap: 0.4rem;
+    font-size: 0.8rem;
   }
 
   .phone-device {
     width: clamp(225px, 28vh, 255px);
     height: clamp(450px, 56vh, 510px);
+    border-radius: 42px;
+    padding: 8px;
+  }
+
+  .phone-screen-viewport,
+  .phone-specular-glare {
+    border-radius: 36px;
+  }
+
+  .phone-dynamic-island {
+    top: 15px;
+    width: 78px;
+    height: 20px;
+    padding-right: 7px;
+  }
+
+  .island-camera {
+    width: 8px;
+    height: 8px;
+    border-width: 1.5px;
+  }
+
+  .phone-tabs-bar {
+    width: max-content;
+    max-width: 100%;
+    margin-top: 1.15rem;
+    padding: 0.38rem 0.48rem;
+    gap: 0.35rem;
+  }
+
+  .phone-tab-btn {
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.78rem;
+    gap: 0.35rem;
   }
 
   .phone-tabs-bar {
